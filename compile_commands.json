@@ -1,0 +1,30 @@
+[
+  {
+    "file": "main.cpp",
+    "arguments": [
+      "/usr/bin/clang++",
+      "-Wall",
+      "-Wextra",
+      "main.cpp",
+      "-Iservices",
+      "-o",
+      "build/snake"
+    ],
+    "directory": "/Users/owenmilgram/Documents/personal/projects/games/snake",
+    "output": "build/snake"
+  },
+  {
+    "file": "services/terminal/terminal.cpp",
+    "arguments": [
+      "/usr/bin/clang++",
+      "-Wall",
+      "-Wextra",
+      "services/terminal/terminal.cpp",
+      "-Iservices",
+      "-o",
+      "build/snake"
+    ],
+    "directory": "/Users/owenmilgram/Documents/personal/projects/games/snake",
+    "output": "build/snake"
+  }
+]
