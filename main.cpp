@@ -33,11 +33,12 @@ struct Entity {
 
 using Grid = std::array<std::array<u8, HEIGHT>, WIDTH>;
 
-static void draw_frame(std::string &frame, std::queue<Entity> position, std::queue<Entity> entities);
+static void draw_frame(std::string &frame, std::queue<Entity> position, std::queue<Entity> entities, u32 &snake_length);
 static void map_input(u8 &direction);
 static void move(u8 direction, std::queue<Entity> &position, u8 length);
 static void generate_entity(std::queue<Entity> &entities);
 static u8 random_point(u8 min, u8 max);
+static u8 round(u8 point);
 
 int main() {
 	terminal::TerminalMode terminal;
@@ -65,6 +66,14 @@ int main() {
 	u8 entity_counter = 0;
 	bool running = true;
 	while(running) {
+		if(snake_length == 0) {
+			std::cout << "You lost." << std::endl;
+			break;
+		} else if(snake_length == ((WIDTH - 2) * (HEIGHT - 2))) {
+			std::cout << "You won." << std::endl;
+			break;
+		}
+
 		static u8 direction = 2;
 		map_input(direction);
 
@@ -74,7 +83,7 @@ int main() {
 			generate_entity(entities);
 
 		std::string frame = blank_grid;
-		draw_frame(frame, snake, entities);
+		draw_frame(frame, snake, entities, snake_length);
 
 		std::cout << "\x1b[H" << frame << std::flush;
 
@@ -87,24 +96,29 @@ int main() {
 static void draw_frame(
 	std::string &frame,
 	std::queue<Entity> snake,
-	std::queue<Entity> entities
+	std::queue<Entity> entities,
+	u32 &snake_length
 ) {
+	bool is_head = true;
 	while(!snake.empty()) {
 		const Entity current = snake.front();
-		frame[current.point.y * STRIDE + current.point.x] = '#';
+		if(is_head)
+			frame[current.point.y * STRIDE + current.point.x] = '@';
+		else
+			frame[current.point.y * STRIDE + current.point.x] = '#';
 		snake.pop();
 	}
 
 	while(!entities.empty()) {
 		const Entity current = entities.front();
-		if(current.type == Type::Food) {
+		if((current.type == Type::Food) && is_head) {
 			if(frame[current.point.y * STRIDE + current.point.x] == '#')
-				eat();
+				++snake_length;
 			else
 				frame[current.point.y * STRIDE + current.point.x] = 'o';
 		} else {
 			if(frame[current.point.y * STRIDE + current.point.x] == '#')
-				hurt();
+				--snake_length;
 			else
 				frame[current.point.y * STRIDE + current.point.x] = 'x';
 		}
@@ -179,15 +193,11 @@ static void move(u8 direction, std::queue<Entity> &position, u8 length) {
 }
 
 static void generate_entity(std::queue<Entity> &entities) {
-	entities.push(
-		{
-			static_cast<Type>(random_point(1, static_cast<u8>(Type::End))),
-			{
-				random_point(2, (WIDTH - 2)),
-				random_point(2, (HEIGHT - 2))
-			}
-		}
-	);
+	Type random_type = static_cast<Type>(random_point(1, static_cast<u8>(Type::End)));
+	u8 x = round(random_point(2, (WIDTH - 2)));
+	u8 y = random_point(2, (HEIGHT - 2));
+
+	entities.push({ random_type, { x, y } });
 
 	return;
 }
@@ -197,5 +207,9 @@ static u8 random_point(u8 min, u8 max) {
 	std::uniform_int_distribution<int> dist(min, max);
 
 	return dist(gen);
+}
+
+static u8 round(u8 point) {
+	return (point &= ~1);
 }
 
