@@ -32,5 +32,9 @@ namespace entities {
 		return;
 	}
 
+	size_t Entities::quantity() {
+		return entities.size();
+	}
+
 }
 

@@ -2,6 +2,7 @@
 
 #include <array>
 #include <string>
+#include <deque>
 #include <queue>
 #include "config/config.hpp"
 #include "types/entity.hpp"
@@ -15,7 +16,7 @@ namespace map {
 
 		public:
 			Map();
-			void draw_frame(std::string &frame, std::queue<Entity> position, std::queue<Entity> entities, u32 &snake_length);
+			void draw_frame(std::deque<Point> snake, std::queue<Entity> entities, u32 &snake_length);
 
 		private:
 			std::string blank_grid;

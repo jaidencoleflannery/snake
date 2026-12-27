@@ -2,7 +2,6 @@
 #include <chrono>
 #include <thread>
 #include <unistd.h>
-
 #include "terminal/terminal.hpp"
 #include "config/config.hpp"
 #include "map/map.hpp"
@@ -21,7 +20,7 @@ int main() {
 	u8 entity_counter = 0;
 	bool running = true;
 	while(running) {
-		if(snake.is_alive()) {
+		if(snake.is_empty()) {
 			std::cout << "You lost." << std::endl;
 			running = false;
 			break;
@@ -36,8 +35,7 @@ int main() {
 		if((++entity_counter % 10) == 0)
 			entities.generate_entity();
 
-		
-		map.draw_frame(snake, entities, snake.length);
+		map.draw_frame(snake.get_positions(), entities, snake.length);
 
 		std::this_thread::sleep_for(std::chrono::milliseconds(100));
 	}

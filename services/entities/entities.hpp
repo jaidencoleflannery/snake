@@ -11,6 +11,7 @@ namespace entities {
 			Entities();
 			std::queue<Entity> entities;
 			void generate_entity();
+			size_t quantity();
 
 		private:
 

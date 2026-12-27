@@ -1,4 +1,5 @@
 #include <iostream>
+#include <deque>
 #include "config/config.hpp"
 
 #include "map.hpp"
@@ -29,18 +30,18 @@ namespace map {
 	};
 
 	void Map::draw_frame(
-		std::string &frame,
-		std::queue<Entity> snake,
+		std::deque<Point> snake,
 		std::queue<Entity> entities,
 		u32 &snake_length
 	) {
+		std::string frame = blank_grid;
 		bool is_head = true;
-		while(!snake.empty()) {
-			const Entity current = snake.front();
+		while(!snake.is_empty()) {
+			const Point current = snake.current_position();
 			if(is_head)
-				frame[current.point.y * STRIDE + current.point.x] = '@';
+				frame[current.y * STRIDE + current.x] = '@';
 			else
-				frame[current.point.y * STRIDE + current.point.x] = '#';
+				frame[current.y * STRIDE + current.x] = '#';
 			snake.pop();
 			is_head = false;
 		}

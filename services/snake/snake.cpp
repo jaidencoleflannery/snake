@@ -1,5 +1,4 @@
 #include <unistd.h>
-#include <queue>
 #include "config/config.hpp"
 #include "types/point.hpp"
 #include "enums/direction.hpp"
@@ -61,10 +60,14 @@ namespace snake {
 		return;
 	}
 
-	bool Snake::is_alive() {
+	bool Snake::is_empty() {
 		if(Snake::length == 0)
 			return false;
 		return true;
+	}
+
+	Point Snake::current_position() {
+		return positions.front();
 	}
 
 }
