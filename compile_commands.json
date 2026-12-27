@@ -6,7 +6,9 @@
       "-Wall",
       "-Wextra",
       "main.cpp",
+      "-I.",
       "-Iservices",
+      "-Iutilities",
       "-o",
       "build/snake"
     ],
@@ -20,7 +22,25 @@
       "-Wall",
       "-Wextra",
       "services/terminal/terminal.cpp",
+      "-I.",
       "-Iservices",
+      "-Iutilities",
+      "-o",
+      "build/snake"
+    ],
+    "directory": "/Users/owenmilgram/Documents/personal/projects/games/snake",
+    "output": "build/snake"
+  },
+  {
+    "file": "services/snake/snake.cpp",
+    "arguments": [
+      "/usr/bin/clang++",
+      "-Wall",
+      "-Wextra",
+      "services/snake/snake.cpp",
+      "-I.",
+      "-Iservices",
+      "-Iutilities",
       "-o",
       "build/snake"
     ],
